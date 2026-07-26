@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="C++ Programming Fundamentals coursework running in the browser."
+    />
+    <meta name="theme-color" content="#f5f4f0" />
+    <title>Banking Management System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="page-header">
+        <div>
+          <h1>Banking Management System</h1>
+          <p class="subtitle">C++ Programming Fundamentals coursework running in the browser.</p>
+        </div>
+        <div class="header-actions" aria-label="Program actions">
+          <button class="button secondary" id="restart-button" type="button">Restart Program</button>
+          <button class="button danger" id="reset-button" type="button">Reset Saved Data</button>
+          <a class="button source-button" href="./source/project01.cpp" download>Download Source</a>
+        </div>
+      </header>
+      <section class="workspace" aria-label="Interactive banking console and saved files">
+        <article class="panel console-panel">
+          <header class="panel-header">
+            <div class="panel-title">
+              <span class="terminal-mark" aria-hidden="true">&gt;_</span>
+              <div>
+                <strong>Interactive C++ console</strong>
+                <small id="program-status">Starting program…</small>
+              </div>
+            </div>
+            <button class="button secondary" id="clear-button" type="button">Clear Console</button>
+          </header>
+
+          <pre
+            id="terminal"
+            class="terminal"
+            tabindex="0"
+            aria-live="polite"
+            aria-label="Banking program output"
+          >Loading C++ runtime…</pre>
+
+          <form id="terminal-form" class="terminal-form" autocomplete="off">
+            <label class="sr-only" for="terminal-input">Banking console input</label>
+            <span class="prompt" aria-hidden="true">$</span>
+            <input
+              id="terminal-input"
+              name="terminal-input"
+              type="text"
+              maxlength="255"
+              placeholder="Type input and press Enter…"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+            />
+            <button class="button submit" id="submit-button" type="submit">Enter</button>
+          </form>
+        </article>
+
+        <aside class="files-column" aria-label="Persistent browser-backed text files">
+          <section class="file-panel" aria-labelledby="account-heading">
+            <header class="file-header">
+              <div>
+                <strong id="account-heading">account.txt</strong>
+              </div>
+              <button class="download-button" data-file="account" type="button">
+                Download account.txt
+              </button>
+            </header>
+            <pre id="account-file" class="file-content">Loading…</pre>
+          </section>
+
+          <section class="file-panel transaction-panel" aria-labelledby="transactions-heading">
+            <header class="file-header">
+              <div>
+                <strong id="transactions-heading">transactions.txt</strong>
+              </div>
+              <button class="download-button" data-file="transactions" type="button">
+                Download transactions.txt
+              </button>
+            </header>
+            <pre id="transaction-file" class="file-content">Loading…</pre>
+          </section>
+
+          <section class="file-panel admin-panel" aria-labelledby="admins-heading">
+            <header class="file-header">
+              <div>
+                <strong id="admins-heading">admins.txt</strong>
+              </div>
+              <button class="download-button" data-file="admins" type="button">
+                Download admins.txt
+              </button>
+            </header>
+            <pre id="admin-file" class="file-content">Loading…</pre>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        Programming Fundamentals Coursework · C++ and WebAssembly
+      </footer>
+    </main>
+
+    <dialog id="reset-dialog" class="reset-dialog">
+      <form method="dialog">
+        <h2>Reset all banking data?</h2>
+        <p>This clears every account, transaction, and manager password saved in this browser.</p>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel">Cancel</button>
+          <button class="button danger" id="confirm-reset" value="confirm">Reset data</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "pf-2025-banking-management-system-coursework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive browser console adaptation of a C++ Banking Management System coursework project.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve public -l 5173",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "build": "node scripts/build-site.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
