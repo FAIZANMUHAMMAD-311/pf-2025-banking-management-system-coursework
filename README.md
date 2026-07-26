@@ -31,49 +31,8 @@ The cleaned coursework source differs only where public identity text was remove
 - transaction state and IDs persist across refreshes;
 - restart reloads the saved C++ state before returning to the welcome screen.
 
-## Run locally
+## Author
 
-No third-party runtime dependencies are required. Start the static server:
+**Faizan Muhammad**
 
-```bash
-npm run dev
-```
-
-Then open `http://localhost:5173`.
-
-## Verify and build
-
-```bash
-npm run verify
-npm test
-npm run build
-```
-
-The production build copies `public/` to `dist/`.
-
-## Recompile WebAssembly
-
-A recent Clang installation with the `wasm32` target is required.
-
-Linux or WSL:
-
-```bash
-npm run build:wasm
-```
-
-Windows PowerShell:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\build-wasm.ps1
-```
-
-## GitHub and Vercel
-
-Create or import the repository with the exact name `pf-2025-banking-management-system-coursework`. For Vercel, import that GitHub repository and keep the included settings:
-
-- build command: `npm run build`
-- output directory: `dist`
-- WebAssembly content type: `application/wasm`
-
-No database, external API, or server-side authentication is used.
 
